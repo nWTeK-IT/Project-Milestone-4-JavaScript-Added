@@ -84,6 +84,7 @@ nav.active {
     gap:20px;
     padding: 20px 40px;
     border: 2px solid #555555;
+    position: relative;
 }
 
 /* Logo "Codenote" Home Button Positioning */
@@ -98,7 +99,14 @@ nav.active {
 
 /* Site Header Navigation Positioning */
 .site-header nav {
-    justify-self: end;
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    background-color: black;
+    border: 1px solid #555555;
+    padding: 20px;
+    z-index: 100;
+    
 }
 
 /* Welcome Section Styling */
