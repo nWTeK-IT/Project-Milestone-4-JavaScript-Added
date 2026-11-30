@@ -87,6 +87,13 @@ nav.active {
     position: relative;
 }
 
+/* Menu Container Styling */
+.menu-container {
+    position: relative;
+    justify-self: end;
+    width: fit-content;
+}
+
 /* Logo "Codenote" Home Button Positioning */
 .logo-home {
     justify-self: start;
@@ -100,11 +107,12 @@ nav.active {
 /* Site Header Navigation Positioning */
 .site-header nav {
     position: absolute;
-    top: 100%;
-    right: 20px;
+    top: 50%;
+    right:calc(100% + 15px);
+    transform: translateY(-50%);
     background-color: black;
     border: 1px solid #555555;
-    padding: 20px;
+    padding: 15px;
     z-index: 100;
     
 }
@@ -164,6 +172,7 @@ footer p {
     font-size: 14px;
 }
 
+/* Media Queries for Responsive Design */
 @media (max-width:600px) {
     .site-header {
        grid-template-columns: 1fr;
