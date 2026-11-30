@@ -63,6 +63,15 @@ nav{
     gap:20px;
 }
 
+/* hamburger menu button styling */
+#menu-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer; 
+}
+
 /* Site Header Styling */
 .site-header{
     display:grid;
