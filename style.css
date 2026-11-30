@@ -58,9 +58,13 @@ transition: transform 0.2s ease;
 
 /* Navigation Bar Styling */
 nav{
-    display:flex;
-    flex-direction:row;
+    display: none;
+    flex-direction: column;
     gap:20px;
+}
+
+nav.active {
+    display: flex;
 }
 
 /* hamburger menu button styling */
