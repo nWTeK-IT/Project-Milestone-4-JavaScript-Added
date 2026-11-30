@@ -27,4 +27,14 @@ if (form) {
         });
     });
 
+    // Clear errors when corrected
+    form.addEventListener("input", function(event) {
+        const field = event.target;
+        const errorElement = document.querySelector(`#${field.id}-error`);
+
+        if (errorElement && field.value.trim() !== "" && field.validity.valid) {
+            errorElement.textContent = "";
+        }
+    });
+    
 }
