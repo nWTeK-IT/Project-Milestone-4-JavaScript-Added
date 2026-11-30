@@ -1,13 +1,13 @@
 # The Codenote
-## Project Milestone 3 — Accessible & Designed
+## Project Milestone 4 — JavaScript Added
 
-**Status:** Milestone 3 implementation and WAVE accessibility checks completed.
+**Status:** Milestone 4 interactions implemented and manually tested; optional GitHub API implemented.
 
 **Developer:** Jason Marsden  
 **Project:** The Codenote — Personal Portfolio Website  
 **Course:** Web Development  
-**Last updated:** November 15, 2026  
-**Technologies:** HTML5, CSS3, Git, GitHub, GitHub Pages
+**Last updated:** November 29, 2026  
+**Technologies:** HTML5, CSS3, JavaScript, DOM, Fetch API, Git, GitHub, GitHub Pages
 
 ---
 
@@ -21,7 +21,7 @@ The website features a Death Note-inspired design,
 combining custom typography, dark colors, animations,
 and responsive layouts.
 
-Milestone 2 established the visual styling and responsive layouts across desktop, tablet, and mobile devices. Homework 4 introduced accessibility improvements. Milestone 3 builds on both with intentional visual design, WCAG AA contrast verification, and an accessible contact form.
+Milestone 2 established the visual styling and responsive layouts across desktop, tablet, and mobile devices. Homework 4 introduced accessibility improvements. Milestone 3 builds on both with intentional visual design, WCAG AA contrast verification, and an accessible contact form. Milestone 4 adds interactive navigation, JavaScript form validation, and live GitHub profile data.
 
 ---
 
@@ -64,11 +64,71 @@ education, and interests in Information Technology.
 ### Projects — projects.html
 
 The Projects page is dedicated to showcasing my
-development projects and technical accomplishments.
+development projects and technical accomplishments. It also displays live public GitHub profile statistics.
 
-### Contact Me — contact-me.html
+### Contact Me — contact.html
 
-The Contact Me page includes an accessible HTML contact form with required name, email, and message fields.
+The Contact Me page includes a labeled contact form with required name, email, and message fields and JavaScript-powered error messages.
+
+---
+
+## Milestone 4 Development Log — November 29, 2026
+
+### 1. DOM Interaction — Hamburger Navigation
+
+- Added a hamburger button to all four pages, with a descriptive accessible label.
+- Used `document.querySelector()` to select the button and navigation.
+- Used `addEventListener("click", ...)` and `classList.toggle("active")` to open and close the navigation without reloading the page.
+- Positioned the navigation as a floating menu to the left of the button, with a 15px gap, so opening it does not expand the header.
+- Preserved the existing black-and-white design, gray borders, and red hover accents.
+
+### 2. JavaScript Contact Form Validation
+
+- Added custom validation for the required Name, Email, and Message fields.
+- Used `event.preventDefault()` to prevent default submission during this front-end demonstration.
+- Used `textContent` to display errors directly in the DOM rather than browser alerts.
+- Added separate error areas with `aria-live="polite"` so assistive technology can announce updates.
+- Used an `input` event listener to clear each error when the field is corrected.
+- Checked email validity using the browser's validity API.
+
+The form demonstrates client-side validation; it does not currently deliver messages to a backend or email service.
+
+### 3. Optional Bonus — GitHub API
+
+The Projects page retrieves live public profile information from the GitHub API using `fetch()`. It displays my GitHub username and public repository count, alongside a link to my profile.
+
+The request checks the HTTP response, converts the response to JSON, and updates the DOM. A `catch()` handler displays a fallback message if the information cannot be loaded. The status area uses `aria-live="polite"`.
+
+### Milestone 4 Testing
+
+| Test | Result |
+| --- | --- |
+| Hamburger menu opens and closes without reloading | Passed in manual testing |
+| Navigation works with Tab and keyboard activation | Passed in manual testing |
+| Desktop, tablet, and mobile navigation | Functionality confirmed in manual testing |
+| Empty required fields display error messages | Passed in manual testing |
+| Corrected fields clear errors | Passed in manual testing |
+| GitHub profile data displays on Projects page | Passed in manual testing |
+| API failure handling | Implemented |
+
+### Future Portfolio Improvements
+
+- Center the mobile hamburger beneath the branding and refine its dropdown placement.
+- Style the GitHub profile card and improve project descriptions and links.
+- Further refine accessibility, including associating errors with fields and exposing the menu's expanded state.
+- Organize and refactor HTML, CSS, and JavaScript as the portfolio grows.
+- Connect the contact form to a real message-delivery service.
+
+### Milestone 4 Checklist
+
+- [x] Implement DOM interaction using querySelector and addEventListener.
+- [x] Implement JavaScript contact form validation and dynamic error clearing.
+- [x] Implement optional public API fetch with error handling.
+- [x] Test keyboard navigation and responsive functionality.
+- [x] Document the milestone in this README.
+- [ ] Submit the updated GitHub Pages URL.
+
+**Live portfolio:** [The Codenote — Milestone 4](https://nwtek-it.github.io/Project-Milestone-4-JavaScript-Added/)
 
 ---
 
@@ -96,7 +156,7 @@ The site uses black (`#000000`) backgrounds, white (`#ffffff`) text, and gray (`
 
 ### Accessible Contact Form — Completed
 
-Added a dedicated `contact-me.html` page with explicitly associated labels for Name, Email, and Message, plus a `fieldset` and `legend` grouping the contact information. HTML5 `required` fields and `type="email"` provide native browser validation and accessible validation prompts. The required-field and invalid-email prompts were tested in Live Server. The form is a front-end demonstration and is not connected to a message-delivery service.
+Added a dedicated `contact.html` page with explicitly associated labels for Name, Email, and Message, plus a `fieldset` and `legend` grouping the contact information. HTML5 `required` fields and `type="email"` provide native browser validation and accessible validation prompts. The required-field and invalid-email prompts were tested in Live Server. The form is a front-end demonstration and is not connected to a message-delivery service.
 
 ### Final Milestone 3 Checklist
 
@@ -274,6 +334,10 @@ navigation, sections, and footer.
 Used for visual styling, typography,
 spacing, responsive images, and layout.
 
+### JavaScript, DOM and Fetch API
+
+Used for interactive navigation, client-side contact form validation, and retrieving live GitHub profile data.
+
 ### CSS Grid and Flexbox
 
 Used to organize page elements and manage
@@ -393,4 +457,4 @@ for future development of The Codenote.
 ---
 
 **Developed by Jason Marsden**  
-**Last updated November 15, 2026**
+**Last updated November 29, 2026**
