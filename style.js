@@ -38,3 +38,24 @@ if (form) {
     });
     
 }
+
+// Github API
+const githubInfo = document.querySelector('#github-info');
+
+if (githubInfo) {
+    fetch("https://api.github.com/users/nWTeK-IT")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Unable to load GitHub profile.");
+        }
+        return response.json();
+    })
+    .then(data => {
+        githubInfo.textContent =
+        `Username: ${data.login} | Public Repositories: ${data.public_repos}`;
+
+    })
+    .catch(error => {
+        githubInfo.textContent = "GitHub information is currently unavailable.";
+    });
+}
